@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Coach de poche</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#101217;--panel:#1a1e26;--panel2:#222833;--line:#303744;--txt:#f4f5f7;--muted:#a5adba;--accent:#e5a15b;--green:#73c69a;--red:#e47d7d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom));}
+header{padding:18px 2px 14px;display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0;letter-spacing:.3px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0}p{color:var(--muted);margin:6px 0;font-size:13px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--accent);font-weight:800}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.hero{background:linear-gradient(135deg,#252b35,#171b22);border-color:#4b4035}.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:10px;padding:6px 9px;border-radius:20px;background:#333b48;color:#e8edf5;font-weight:700}.pill.ok{background:#203c30;color:#8ee0b1}.pill.wait{background:#493723;color:#ffc17e}.tabs{position:fixed;bottom:0;left:0;right:0;background:#151920f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px}.tabs button.active{color:var(--accent)}button,.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--accent);color:#171717;font-weight:800;font-size:13px;cursor:pointer}.btn.secondary,button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#4a292b;color:#ffb5b5}.full{width:100%;margin-top:10px}.exercise{padding:13px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exercise small{display:block;color:var(--muted);margin-top:4px}.exercise input{accent-color:var(--accent);width:19px;height:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:13px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:var(--muted)}input,select{background:#11151b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:14px;width:100%;margin-top:6px}label{font-size:12px;color:var(--muted);display:block;margin:10px 0}.hidden{display:none!important}.bar{height:8px;background:#353b45;border-radius:10px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;background:var(--accent)}.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:100px}.section-title{margin:22px 2px 8px}.tiny{font-size:11px;color:var(--muted)}.timer{font-size:28px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">ATHLETE PERFORMANCE</div><h1>COACH DE POCHE</h1></div><div style="font-size:25px">🏋️</div></header>
+<main id="app"></main>
+<nav class="tabs">
+<button data-tab="home" class="active">⌂<br>Accueil</button>
+<button data-tab="program">▤<br>Programme</button>
+<button data-tab="plan">▦<br>Planning</button>
+<button data-tab="stats">↗<br>Bilan</button>
+</nav>
+<script>
+const KEY='coachDePoche_v1';
+const plans=[
+ {id:'force',name:'Force maximale',day:'Lundi',duration:'55–65 min',items:[
+ ['Box jump','3 × 3','Poids du corps',90],['Squat barre','4 × 4','100 kg',165],['Développé couché','4 × 5','70 kg',165],['Soulevé de terre roumain','3 × 6','70 kg',90],['Rowing barre','3 × 8','50 kg',90],['Pallof press','3 × 10 / côté','10 kg',90]]},
+ {id:'power',name:'Explosivité / puissance',day:'Mercredi',duration:'50–55 min',items:[
+ ['Sauts horizontaux','3 × 3','Poids du corps',90],['Medecine ball poitrine','4 × 5','5 kg',90],['Medecine ball rotationnel','3 × 4 / côté','4 kg',90],['Push press','4 × 3','40 kg',120],['Trap bar deadlift','3 × 3','90 kg',120],['Sled push','4 × 15 m','100 kg indicatifs, hors traîneau',120],['Farmer carry','3 × 30 m','2 × 28 kg',90]]},
+ {id:'hyrox',name:'Conditionnement HYROX',day:'Vendredi',duration:'30–40 min',items:[
+ ['SkiErg','400 m','3 tours',90],['Rameur','400 m','3 tours',90],['Farmer carry','40 m','2 × 24 kg · 3 tours',90],['Wall balls','15 répétitions','6 kg · 3 tours',90]]},
+ {id:'endurance',name:'Endurance facultative',day:'Libre',duration:'30–40 min',optional:true,items:[
+ ['Course à pied','30–40 min','Allure facile · respiration contrôlée',0],['Alternative vélo / rameur','Au choix','En remplacement de la course',0]]}
+];
+const progress=[ [100,70],[100,70],[102.5,72.5],[105,72.5],[105,75],[90,60] ];
+let state=load(),tab='home',selected=null,timerInt=null,timerLeft=0;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {cycle:1,week:1,records:[],queue:[],started:new Date().toISOString(),end:false}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function getLoad(planId){let [sq,bench]=progress[Math.min(state.week-1,5)];if(planId==='force')return {sq,bench};return {}}
+function makeSession(planId){let p=plans.find(x=>x.id===planId);let load=getLoad(planId);let items=p.items.map((it,i)=>{let detail=it[2];if(planId==='force'&&i===1)detail=load.sq+' kg';if(planId==='force'&&i===2)detail=load.bench+' kg';return {name:it[0],sets:it[1],detail,rest:it[3],done:false}});return {id:uid(),planId,week:state.week,items,status:'todo',date:'',created:new Date().toISOString(),completedAt:null}}
+function ensureQueue(){if(state.end)return;for(let p of plans.filter(x=>!x.optional)){if(!state.queue.some(s=>s.week===state.week&&s.planId===p.id)){state.queue.push(makeSession(p.id))}}save()}
+function currentWeekComplete(){return plans.filter(p=>!p.optional).every(p=>state.queue.some(s=>s.week===state.week&&s.planId===p.id&&['done','skipped'].includes(s.status)))}
+function advanceIfReady(){if(currentWeekComplete()){if(state.week>=6){state.end=true}else{state.week++;ensureQueue()}}save()}
+function statusText(s){return s.status==='done'?'Terminée':s.status==='skipped'?'Abandonnée':s.date?'Planifiée':'À planifier'}
+function nextSessions(){return state.queue.filter(s=>s.status==='todo').sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))}
+function render(){ensureQueue();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let root=document.getElementById('app');root.innerHTML='';({home:home,program:program,plan:planning,stats:stats}[tab])(root)}
+function card(title,body,cls=''){return `<section class="card ${cls}"><h2>${title}</h2>${body}</section>`}
+function home(root){
+ let next=nextSessions()[0],done=state.records.filter(s=>s.status==='done').length;
+ root.innerHTML=card('TON CYCLE',`<div class="row"><span class="pill ${state.end?'ok':'wait'}">${state.end?'CYCLE TERMINÉ':'SEMAINE '+state.week+' / 6'}</span><span class="tiny">Cycle ${state.cycle}</span></div><div class="bar"><i style="width:${state.end?100:(state.week-1)/6*100}%"></i></div><p>${state.end?'Bravo, ton cycle est terminé. Ton historique est conservé.':'Progression basée sur la validation des 3 séances principales de chaque semaine.'}</p>`,'hero')+
+ (next?card('PROCHAINE SÉANCE',`<div class="eyebrow">${plans.find(p=>p.id===next.planId).day.toUpperCase()} · SEMAINE ${next.week}</div><div class="big">${plans.find(p=>p.id===next.planId).name}</div><p>${next.date?'Prévue le '+new Date(next.date+'T12:00:00').toLocaleDateString('fr-FR'):'Choisis librement une date dans Planning.'}</p><button class="full" onclick="openSession('${next.id}')">Ouvrir la séance</button>`):card('CYCLE TERMINÉ',`<p>Tu as terminé les six semaines. Tu peux consulter ton bilan ou lancer un nouveau cycle.</p><button class="full" onclick="newCycle()">Lancer un nouveau cycle</button>`))+
+ `<div class="grid"><div class="stat"><b>${done}</b><span>Séances terminées</span></div><div class="stat"><b>${state.queue.filter(s=>s.status==='todo').length}</b><span>Séances en attente</span></div></div>`+
+ card('RAPPEL',`<p>Tu choisis toi-même les jours d'entraînement. Une séance non réalisée reste en attente : elle n'est jamais effacée ni déplacée automatiquement.</p>`);
+}
+function program(root){
+ let out=`<section class="card"><div class="eyebrow">PROGRAMME PRINCIPAL</div><h2>Cycle de 6 semaines</h2><p>Charges de squat et développé couché selon la semaine du cycle.</p></section>`;
+ plans.forEach(p=>{out+=`<section class="card"><div class="row"><h2>${p.name}</h2><span class="pill">${p.day}</span></div><p>${p.duration}</p>${p.items.map((it,i)=>`<div class="exercise"><b>${it[0]}</b><small>${it[1]} · ${it[2]} · Repos ${it[3]>=150?'2 min 30 à 3 min':it[3]+' sec'}</small></div>`).join('')}</section>`});
+ out+=`<section class="card"><h2>Progression force</h2><div class="tiny">Semaine · Squat · Développé couché</div>${progress.map((x,i)=>`<div class="exercise row"><b>S${i+1}</b><span>${x[0]} kg · ${x[1]} kg</span></div>`).join('')}</section>`;
+ root.innerHTML=out;
+}
+function planning(root){
+ let list=state.queue.slice().sort((a,b)=>a.week-b.week||(a.date||'9999').localeCompare(b.date||'9999'));
+ root.innerHTML=`<section class="card"><h2>Mon planning</h2><p>Choisis toi-même la date de chaque séance. Les séances en attente restent dans ta liste.</p><button class="secondary full" onclick="addEndurance()">＋ Ajouter une endurance facultative</button></section>`+list.map(s=>{let p=plans.find(x=>x.id===s.planId);return `<section class="card"><div class="row"><b>${p.name}</b><span class="pill ${s.status==='done'?'ok':s.status==='todo'?'wait':''}">${statusText(s)}</span></div><p>Semaine ${s.week} · ${p.day}</p>${s.status==='todo'?`<label>Choisir une date<input type="date" value="${s.date||''}" onchange="setDate('${s.id}',this.value)"></label><div class="actions"><button class="secondary" onclick="openSession('${s.id}')">Voir séance</button><button class="ghost" onclick="skipSession('${s.id}')">Abandonner</button></div>`:`<p>${s.completedAt?'Validée le '+new Date(s.completedAt).toLocaleDateString('fr-FR'):''}</p>`}</section>`}).join('');
+}
+function stats(root){
+ let done=state.records.filter(s=>s.status==='done');
+ root.innerHTML=`<section class="card"><div class="eyebrow">BILAN ATHLÉTIQUE</div><h2>Historique & statistiques</h2><div class="grid"><div class="stat"><b>${done.length}</b><span>Séances validées</span></div><div class="stat"><b>${state.records.filter(s=>s.status==='skipped').length}</b><span>Séances abandonnées</span></div></div></section>`+
+ (state.records.slice().reverse().map(s=>`<section class="card"><div class="row"><b>${plans.find(p=>p.id===s.planId).name}</b><span class="pill ${s.status==='done'?'ok':''}">${statusText(s)}</span></div><p>Semaine ${s.week} · ${s.completedAt?new Date(s.completedAt).toLocaleDateString('fr-FR'):'Non réalisée'}</p></section>`).join('')||'<p class="muted">Ton historique apparaîtra ici.</p>')+
+ `<section class="card"><h2>Gestion du cycle</h2><p>Un nouveau cycle démarre uniquement sur ta demande. L'historique du précédent est conservé.</p><button class="full" onclick="newCycle()" ${state.end?'':'disabled style="opacity:.45"'}>Lancer un nouveau cycle</button></section>`;
+}
+function openSession(id){selected=id;let s=state.queue.find(x=>x.id===id);let p=plans.find(x=>x.id===s.planId);let root=document.getElementById('app');root.innerHTML=`<button class="ghost" onclick="render()">← Retour</button><section class="card hero"><div class="eyebrow">SEMAINE ${s.week} / 6 · ${p.day.toUpperCase()}</div><h2>${p.name}</h2><p>${p.duration}</p></section>`+
+ s.items.map((it,i)=>`<section class="card"><div class="row"><div><b>${it.name}</b><p>${it.sets} · ${it.detail}</p><span class="tiny">Repos : ${it.rest>=150?'2 min 30 à 3 min':it.rest+' sec'}</span></div><input type="checkbox" ${it.done?'checked':''} onchange="toggleItem('${id}',${i},this.checked)"></div><button class="secondary full" onclick="startTimer(${it.rest})">⏱ Repos ${it.rest} sec</button></section>`).join('')+
+ `<section class="card"><div class="timer" id="timer">00:00</div><p id="timerLabel">Chronomètre de récupération</p><div class="actions"><button class="secondary" onclick="stopTimer()">Arrêter</button><button onclick="finishSession('${id}')">Valider la séance</button></div><button class="ghost full" onclick="skipSession('${id}')">Abandonner cette séance</button></section>`;
+}
+function toggleItem(id,i,v){let s=state.queue.find(x=>x.id===id);s.items[i].done=v;save()}
+function finishSession(id){let s=state.queue.find(x=>x.id===id);if(!s.items.every(x=>x.done)&&!confirm('Tous les exercices ne sont pas cochés. Valider quand même ?'))return;s.status='done';s.completedAt=new Date().toISOString();state.records.push(JSON.parse(JSON.stringify(s)));advanceIfReady();selected=null;tab='home';render()}
+function skipSession(id){if(!confirm('Abandonner cette séance ? Elle restera dans ton historique et ne sera pas comptée comme réalisée.'))return;let s=state.queue.find(x=>x.id===id);s.status='skipped';state.records.push(JSON.parse(JSON.stringify(s)));advanceIfReady();selected=null;render()}
+function setDate(id,date){let s=state.queue.find(x=>x.id===id);s.date=date;save()}
+function addEndurance(){let s=makeSession('endurance');s.optional=true;s.week=state.week;s.date='';state.queue.push(s);save();tab='plan';render()}
+function newCycle(){if(!state.end&&!confirm('Le cycle actuel n’est pas terminé. Démarrer quand même un nouveau cycle ?'))return;if(!confirm('Démarrer un nouveau cycle de 6 semaines ? L’historique sera conservé.'))return;state.cycle++;state.week=1;state.end=false;state.queue=[];state.started=new Date().toISOString();ensureQueue();tab='home';render()}
+function startTimer(seconds){stopTimer();timerLeft=seconds;updateTimer();timerInt=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){stopTimer();if(navigator.vibrate)navigator.vibrate([200,100,200]);document.getElementById('timerLabel').textContent='Repos terminé !';}},1000)}
+function updateTimer(){let el=document.getElementById('timer');if(el)el.textContent=String(Math.floor(timerLeft/60)).padStart(2,'0')+':'+String(timerLeft%60).padStart(2,'0')}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

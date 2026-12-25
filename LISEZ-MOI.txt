@@ -1,0 +1,16 @@
+COACH DE POCHE — prototype PWA
+
+Contenu :
+- index.html : application
+- manifest.webmanifest : configuration installable
+- sw.js : cache hors connexion
+- icon.svg : icône
+
+Pour l'installer comme une vraie PWA iPhone :
+1. Héberger ces fichiers sur une adresse HTTPS (par exemple GitHub Pages).
+2. Ouvrir l'adresse dans Safari sur l'iPhone.
+3. Partager > Sur l'écran d'accueil.
+
+Les données sont stockées localement dans le navigateur (localStorage). Elles restent sur cet iPhone et ce navigateur. Prévoir une sauvegarde/export avant changement d'appareil ou effacement des données.
+
+Le prototype utilise une progression par semaine de cycle : les 3 séances principales doivent être terminées ou explicitement abandonnées pour ouvrir la semaine suivante. Les séances abandonnées sont conservées dans l'historique mais ne sont pas comptées comme réalisées. L'endurance est ajoutée à la demande et ne bloque jamais la progression du cycle.
